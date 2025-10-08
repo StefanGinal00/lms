@@ -1,0 +1,45 @@
+<h1 mat-dialog-title>Add Subject</h1>
+
+<div mat-dialog-content>
+  <form [formGroup]="subjectForm">
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Syllabus</mat-label>
+      <input matInput formControlName="syllabus">
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Course ID</mat-label>
+      <input matInput type="number" formControlName="course_id">
+    </mat-form-field>
+
+    <!-- NOVO: Teacher select -->
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>Teacher</mat-label>
+      <mat-select formControlName="teacher_id" [disabled]="loadingTeachers">
+        <mat-option *ngFor="let t of teachers" [value]="t.id">
+          {{ t.id }} — {{ fullName(t) }}
+          <ng-container *ngIf="t.email"> ({{ t.email }})</ng-container>
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill" class="w-full">
+      <mat-label>ECTS Points</mat-label>
+      <input matInput type="number" formControlName="ectsPoints">
+    </mat-form-field>
+
+    <div *ngIf="error" class="text-red-600 mt-2">{{ error }}</div>
+  </form>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button color="primary" (click)="onSave()" [disabled]="subjectForm.invalid">
+    Save
+  </button>
+</div>

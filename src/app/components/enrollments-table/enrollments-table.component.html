@@ -1,0 +1,35 @@
+<div class="mb-2">
+  <button mat-button color="primary" (click)="openEnrollDialog()">Enroll to subject</button>
+</div>
+
+<table mat-table [dataSource]="dataSource">
+  <ng-container matColumnDef="course">
+    <th mat-header-cell *matHeaderCellDef>Course</th>
+    <td mat-cell *matCellDef="let row">{{ row.course?.name || row.course?.id }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="year">
+    <th mat-header-cell *matHeaderCellDef>Enrollment year</th>
+    <td mat-cell *matCellDef="let row">{{ row.enrollmentYear || row.year }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <th mat-header-cell *matHeaderCellDef>Actions</th>
+    <td mat-cell *matCellDef="let row">
+      <button *ngIf="getNextExam(row) as ex"
+        mat-button color="primary"
+            (click)="takeExam(ex)">
+        Izađi na ispit
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>
+
+<mat-paginator [length]="totalItems"
+               [pageSize]="pageSize"
+               [pageIndex]="pageIndex"
+               (page)="onPageChange($event)">
+</mat-paginator>

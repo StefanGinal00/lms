@@ -1,0 +1,27 @@
+<!-- src/app/components/add-student/add-student.component.html -->
+<h1 mat-dialog-title>Promote registered → Student</h1>
+<div mat-dialog-content [formGroup]="form">
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Registered user</mat-label>
+    <mat-select formControlName="userId">
+      <mat-option *ngFor="let u of registered" [value]="u.id">
+        {{u.firstName}} {{u.lastName}} — {{u.username}} ({{u.email}})
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Index number</mat-label>
+    <input matInput formControlName="indexNumber">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" class="w-full">
+    <mat-label>Enrollment year</mat-label>
+    <input matInput type="number" formControlName="enrollmentYear">
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button color="primary" (click)="onSave()">Save</button>
+</div>
